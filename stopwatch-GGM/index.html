@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronómetro y Cuenta Regresiva</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carga de la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Aplicamos la fuente base y un fondo oscuro */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        
+        /* Fuente monoespaciada para los contadores */
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* Estilo para la pestaña activa */
+        .tab-active {
+            border-bottom-color: #3b82f6; /* border-blue-500 */
+            color: #60a5fa; /* text-blue-400 */
+        }
+
+        /* Animación de flash para la cuenta regresiva */
+        @keyframes flash {
+            0%, 100% { background-color: #111827; } /* bg-gray-900 */
+            50% { background-color: #ef4444; } /* bg-red-500 */
+        }
+        .flash-alarm {
+            animation: flash 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl w-full max-w-md">
+
+        <!-- Pestañas de Navegación -->
+        <div class="flex border-b border-gray-700 mb-6">
+            <button id="tab-stopwatch" class="tab-button flex-1 py-3 px-4 font-semibold text-lg transition-colors duration-200 tab-active">
+                Cronómetro
+            </button>
+            <button id="tab-countdown" class="tab-button flex-1 py-3 px-4 font-semibold text-lg text-gray-400 hover:text-gray-200 transition-colors duration-200">
+                Cuenta Regresiva
+            </button>
+        </div>
+
+        <!-- Contenido de los Paneles -->
+        <div>
+            <!-- Panel del Cronómetro -->
+            <div id="stopwatch-panel">
+                <div id="stopwatch-display" class="text-6xl sm:text-7xl font-mono text-center mb-6 tracking-tight">
+                    00:00:00<span class="text-4xl sm:text-5xl text-gray-400">.000</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <button id="sw-start" class="py-3 px-5 bg-green-600 hover:bg-green-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150">
+                        Iniciar
+                    </button>
+                    <button id="sw-stop" class="py-3 px-5 bg-red-600 hover:bg-red-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150 hidden">
+                        Detener
+                    </button>
+                    <button id="sw-lap" class="py-3 px-5 bg-blue-600 hover:bg-blue-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Vuelta
+                    </button>
+                    <button id="sw-reset" class="py-3 px-5 bg-gray-600 hover:bg-gray-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150 col-span-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Reiniciar
+                    </button>
+                </div>
+                
+                <div id="laps-container" class="max-h-40 overflow-y-auto bg-gray-900 rounded-lg p-3 space-y-2">
+                    <!-- Las vueltas se agregarán aquí -->
+                </div>
+            </div>
+
+            <!-- Panel de la Cuenta Regresiva -->
+            <div id="countdown-panel" class="hidden">
+                <!-- Inputs de Tiempo -->
+                <div id="cd-inputs" class="flex justify-center gap-2 mb-4">
+                    <input id="cd-hours" type="number" min="0" max="99" value="0" class="w-20 p-3 bg-gray-700 border border-gray-600 rounded-lg text-center text-2xl font-mono" placeholder="HH">
+                    <span class="text-3xl font-mono pt-2">:</span>
+                    <input id="cd-minutes" type="number" min="0" max="59" value="10" class="w-20 p-3 bg-gray-700 border border-gray-600 rounded-lg text-center text-2xl font-mono" placeholder="MM">
+                    <span class="text-3xl font-mono pt-2">:</span>
+                    <input id="cd-seconds" type="number" min="0" max="59" value="0" class="w-20 p-3 bg-gray-700 border border-gray-600 rounded-lg text-center text-2xl font-mono" placeholder="SS">
+                </div>
+
+                <div id="cd-display" class="text-6xl sm:text-7xl font-mono text-center mb-6 tracking-tight">
+                    00:10:00
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="cd-start" class="py-3 px-5 bg-green-600 hover:bg-green-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150">
+                        Iniciar
+                    </button>
+                    <button id="cd-stop" class="py-3 px-5 bg-red-600 hover:bg-red-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150 hidden">
+                        Detener
+                    </button>
+                    <button id="cd-reset" class="py-3 px-5 bg-gray-600 hover:bg-gray-500 rounded-lg text-lg font-semibold shadow-lg transition-all duration-150 col-span-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
